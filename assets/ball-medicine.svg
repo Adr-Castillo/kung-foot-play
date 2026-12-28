@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<!-- PALETTE: leather #b4472f, leather-light #d9694a, leather-dark #6e2718, seam #f2ddc0, ink #241810 -->
+<!--
+  Medicine ball, for the boxing ring. Warm tan leather with a heavy seam band
+  across it; the band is what makes the spin readable at speed. Kept high in
+  value so it still separates from the ring's dark crowd and canvas.
+-->
+  <defs>
+    <clipPath id="medicine-disc">
+      <circle cx="64" cy="64" r="62"/>
+    </clipPath>
+    <radialGradient id="medicine-shade" cx="33%" cy="28%" r="84%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="0.78" stop-color="#241810" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#241810" stop-opacity="0.52"/>
+    </radialGradient>
+  </defs>
+
+  <g clip-path="url(#medicine-disc)">
+    <!-- sphere base -->
+    <circle cx="64" cy="64" r="62" fill="#b4472f"/>
+
+    <!-- seam band : the readable spin marker -->
+    <path d="M2 52 C40 40 88 40 126 52 L126 76 C88 64 40 64 2 76 Z" fill="#6e2718"/>
+    <path d="M2 55 C40 43 88 43 126 55" fill="none" stroke="#f2ddc0" stroke-width="4"
+          stroke-linecap="round" opacity="0.9"/>
+    <path d="M2 73 C40 61 88 61 126 73" fill="none" stroke="#f2ddc0" stroke-width="4"
+          stroke-linecap="round" opacity="0.9"/>
+
+    <!-- stitches -->
+    <g stroke="#f2ddc0" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
+      <path d="M24 56 L24 70"/>
+      <path d="M48 51 L48 65"/>
+      <path d="M72 51 L72 65"/>
+      <path d="M96 55 L96 69"/>
+    </g>
+
+    <!-- lighting -->
+    <circle cx="64" cy="64" r="62" fill="url(#medicine-shade)"/>
+  </g>
+</svg>

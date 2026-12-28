@@ -1,0 +1,60 @@
+<!-- PALETTE: every colour used in this file, for find and replace re-skinning.
+     ink       #241810  the house outline, shared with the character art
+     lip-lit   #c99a68  the bullnose catching the hood light — the closest,
+                        brightest wood in the scene
+     lip-up    #7d5330  the face turning away from that light
+     lip-mid   #573619  the main front face of the lip
+     lip-lo    #1f1208  the slab falling out of the bottom of the frame
+     brass     #d9a441  drawer pulls, the only metal down here
+-->
+<!-- Kitchen, foreground layer : the front lip of the counter.
+
+     Drawn in FRONT of the fighters, which is the whole reason it exists. The
+     characters stand on y 690 and their contact shadows end at y 698, so this
+     strip starts at 706 and occludes nothing — what it does is put a lit edge
+     and a falling-away shadow *nearer to camera* than the actors, which is what
+     makes them read as standing on a thick slab rather than on a coloured band.
+
+     Placed at (0, 706) at native size, so viewBox y 0 is screen y 706 and the
+     strip runs to the bottom of the frame. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 62" width="1024" height="62"
+     stroke-linejoin="round" stroke-linecap="round">
+
+  <defs>
+    <filter id="k-lip-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02 0.7" numOctaves="4"
+                    stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <!-- the lip, banded from the lit bullnose down into shadow -->
+  <rect x="0" y="0"  width="1024" height="62" fill="#573619"/>
+  <rect x="0" y="0"  width="1024" height="5"  fill="#c99a68"/>
+  <rect x="0" y="5"  width="1024" height="11" fill="#7d5330"/>
+  <rect x="0" y="48" width="1024" height="14" fill="#1f1208"/>
+
+  <!-- staves, continuing the ones on the slab behind -->
+  <g stroke="#241810" stroke-width="2.5" opacity="0.3">
+    <path d="M64 6 L64 48"/>   <path d="M148 6 L148 48"/>  <path d="M232 6 L232 48"/>
+    <path d="M316 6 L316 48"/> <path d="M400 6 L400 48"/>  <path d="M484 6 L484 48"/>
+    <path d="M568 6 L568 48"/> <path d="M652 6 L652 48"/>  <path d="M736 6 L736 48"/>
+    <path d="M820 6 L820 48"/> <path d="M904 6 L904 48"/>  <path d="M988 6 L988 48"/>
+  </g>
+
+  <!-- two drawer seams, so the slab reads as cabinetry with mass under it -->
+  <g fill="none" stroke="#241810" stroke-width="3" opacity="0.5">
+    <path d="M196 20 L432 20"/> <path d="M196 20 L196 48"/> <path d="M432 20 L432 48"/>
+    <path d="M596 20 L832 20"/> <path d="M596 20 L596 48"/> <path d="M832 20 L832 48"/>
+  </g>
+  <g fill="#d9a441" stroke="#241810" stroke-width="3" opacity="0.85">
+    <rect x="292" y="30" width="44" height="7" rx="3.5"/>
+    <rect x="692" y="30" width="44" height="7" rx="3.5"/>
+  </g>
+
+  <!-- grain, at the same frequency as the slab so the two planes match -->
+  <rect x="0" y="0" width="1024" height="62" filter="url(#k-lip-grain)" opacity="0.12"/>
+
+  <!-- an ink line along the very top, so the lip separates from the slab -->
+  <rect x="0" y="0" width="1024" height="2" fill="#241810" opacity="0.45"/>
+</svg>

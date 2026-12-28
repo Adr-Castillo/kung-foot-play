@@ -1,0 +1,70 @@
+<!-- PALETTE: every colour used in this file, for find and replace re-skinning.
+     ink       #241810  the house outline, shared with the character art
+     enamel    #2f5c47  the pot's enamelled rim and base lip
+     enamel-hi #4d8a6c  the top light along the rolled rim
+     enamel-lo #1e3d2f  the underside of the rim, and the shadow on the base
+     iron      #17150f  chipped enamel, showing the cast iron underneath
+     steel     #6f7d76  the rivets holding the rim band on
+-->
+<!-- Kitchen goal, front half : the rim and the base lip.
+
+     Drawn IN FRONT of the ball. Authored on the same grid as
+     `kitchen-pot-back.svg` and placed at the same point, so the two register.
+
+     THE RIM IS THE CONTRACT. y 0 to 14 is the rolled rim, and it is exactly the
+     solid collider: full mouth width, `GOAL.barThickness` tall, sitting on
+     `mouth.y`. Nothing is drawn above y 0 — the air over the rim is not solid,
+     and a handle or a lid arcing over the mouth would look like a barrier the
+     physics does not have. Everything below hugs the base, over the floor.
+
+     The base lip at y 149-170 is what makes a scored ball settle *inside* the
+     pot instead of resting in front of it: the ball comes to rest around y 137
+     and this passes in front of its lower edge. It runs the full width from
+     x 0 so it meets the near wall in the back half — inset, it left a gap that
+     read as the pot being in two pieces.
+
+     x 0 is the PITCH-FACING edge; x 92 is the screen edge and x 92-132 runs off
+     it. The left goal uses this same texture flipped. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 170" width="132" height="170"
+     stroke-linejoin="round" stroke-linecap="round">
+
+  <!-- ===== the rim : y 0 to 14, and not one pixel outside it ===== -->
+  <g>
+    <rect x="0" y="0" width="132" height="14" rx="6" fill="#2f5c47"
+          stroke="#241810" stroke-width="4"/>
+    <!-- rolled top edge catching the hood light -->
+    <rect x="4" y="1.5" width="124" height="3.5" rx="1.75" fill="#4d8a6c" opacity="0.7"/>
+    <!-- and its underside, so the band reads as round rather than flat -->
+    <rect x="4" y="10" width="124" height="3" rx="1.5" fill="#1e3d2f" opacity="0.85"/>
+
+    <!-- rivets along the band. Dull, not bright: four highlights in a row at
+         the top of the mouth competed with the ball crossing it. -->
+    <g fill="#6f7d76" stroke="#241810" stroke-width="1.4" opacity="0.8">
+      <circle cx="22" cy="7" r="2.2"/>
+      <circle cx="58" cy="7" r="2.2"/>
+      <circle cx="94" cy="7" r="2.2"/>
+    </g>
+
+    <!-- one chip in the enamel, for the same reason the shell has them -->
+    <path d="M74 2.5 C77 1.5 79 4 77.5 6.5 C76 9 72 7.5 72 5 Z" fill="#17150f" opacity="0.65"/>
+  </g>
+
+  <!-- ===== the base lip, over the floor ===== -->
+  <g>
+    <!-- the shadow the lip casts back into the pot. Starts clear of the near
+         wall, so it darkens the cavity and not the shell. -->
+    <path d="M20 142 L132 142 L132 150 L20 150 Z" fill="#241810" opacity="0.5"/>
+
+    <!-- Curved, and rising to meet the near wall at x 0. Drawn as a flat bar it
+         read as a shelf floating under the pot; following the belly line joins
+         it back onto the vessel. -->
+    <path d="M0 140 C32 151 92 151 132 146 L132 163 C132 167 128 170 122 170
+             L10 170 C4 170 0 166 0 161 Z"
+          fill="#2f5c47"/>
+    <path d="M0 140 C32 151 92 151 132 146" fill="none" stroke="#241810"
+          stroke-width="4" opacity="0.85"/>
+    <path d="M2 143 C32 154 92 154 132 149" fill="none" stroke="#4d8a6c"
+          stroke-width="3" opacity="0.4"/>
+    <rect x="4" y="163" width="124" height="4" rx="2" fill="#1e3d2f" opacity="0.7"/>
+  </g>
+</svg>

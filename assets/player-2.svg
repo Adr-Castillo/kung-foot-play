@@ -1,0 +1,193 @@
+<!-- PALETTE: every colour used in this file, for find and replace re-skinning.
+     ink        #241810  outline on the figure and on its major internal forms
+     cloth-mid  #7a2b46  mid value: front arm, back leg, hood, torso shadow
+     cloth-hi   #9c4160  lit value: torso front, front leg, face mask, fist
+     cloth-lo   #4e1a2d  shadow value: back arm, back boot, undersides
+     accent     #d64a7a  headband, belt, scarf and the front boot cuff
+     accent-hi  #f58fae  top light on the headband, belt, cuff and forearm
+     accent-lo  #96284f  front boot, scarf underside, belt knot, back cuff
+     trim       #eab676  the gi lapels and the front wrist wrap
+     trim-lo    #c08f5c  shadowed half of the lapels, and the back wrist wrap
+     slit       #140a0e  the dark band the eyes sit in, and the pupils
+     eye        #f6f0e7  eye whites and their highlights
+-->
+<!-- Player 2, rose shinobi.  Drawn FACING RIGHT; the engine mirrors the sprite to face
+     left, so nothing here is left or right specific.  viewBox 128x168 rasterizes
+     to 80x105.  Feet sit on y=166.
+
+     Bold cartoon register.  Every major form carries its own ink outline at 5 to
+     8 units, which lands at roughly 2.5 to 3px on screen.  Limbs are built as an
+     ink stroke with a narrower colour stroke laid over it, so an arm or a leg is
+     a tube with a rim and not a flat bar.  Thigh and shin are separate tapers
+     of different widths meeting at an inked knee crease, with a shadow band on
+     the calf below it: that step in the silhouette is what gives the leg a knee.
+
+     Proportions.  Crest from y 14, head 16 to 74, torso 58 to 110, legs to 166:
+     the head is about a third of the figure, the shoulders (54 wide) are wider
+     than the waist, and the boots are planted across 80 units of floor.  Both
+     files top out at the same y, so neither has a reach or height advantage.
+     The physics body
+     is 54x80 at final scale, x 21 to 107 here; torso, hips and legs stay inside
+     it and only the arms, fists, crest and scarf overhang.
+
+     Front hand centre is (97,123) in viewBox units.  The fist is drawn as finger
+     rolls either side of a dark channel laid on the weapon rest angle, so a
+     weapon anchored there passes through the grip instead of floating beside it.
+
+     Identity: tied hair in the accent colour with a topknot, no hood.
+     Identity: the scarf is thrown back and DOWN.
+
+     All ids are prefixed "p2-" so this file can share a document with the other
+     player.  Group names and order are identical in both files, so a diff shows
+     only colour and the two identity shapes. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 168" width="128" height="168" stroke-linejoin="round" stroke-linecap="round">
+
+  <!-- defs : clips, so shading inside a part cannot leak past that part's outline -->
+  <defs>
+    <clipPath id="p2-headClip"><path d="M41 43 C41 25 55 16 68 16 C84 16 95 26 95 43 C95 52 93 59 88 65 C83 71 74 74 64 73 C51 72 42 62 41 51 Z"/></clipPath>
+    <clipPath id="p2-torsoClip"><path d="M40 82 C40 68 51 58 66 58 C81 58 94 68 94 82 C94 90 91 97 89 103 L87 110 L47 110 L45 103 C43 97 40 90 40 82 Z"/></clipPath>
+    <clipPath id="p2-fistClip"><path d="M83 122 C83 112 89 107 97 108 C106 109 111 116 111 125 C111 134 105 139 95 139 C86 139 83 132 83 124 Z"/></clipPath>
+    <clipPath id="p2-bootBackClip"><path d="M31 145 H58 V159 L64 162 C67 163 67 166 63 166 H33 C29 166 28 162 29 159 Z"/></clipPath>
+    <clipPath id="p2-bootFrontClip"><path d="M72 145 H97 V159 L102 162 C105 163 105 166 101 166 H74 C70 166 69 162 70 159 Z"/></clipPath>
+  </defs>
+
+  <!-- arm_back : darkest value so it drops behind the chest, closed fist at the hip -->
+  <g>
+    <path d="M52 79 C42 84 38 92 38 101 C38 109 38 114 38 119" fill="none" stroke="#241810" stroke-width="26"/>
+    <path d="M27 120 C27 112 32 108 39 109 C46 110 50 116 50 124 C50 131 45 136 38 136 C30 136 27 130 27 122 Z" fill="#241810" stroke="#241810" stroke-width="8"/>
+    <path d="M52 79 C42 84 38 92 38 101 C38 109 38 114 38 119" fill="none" stroke="#4e1a2d" stroke-width="18"/>
+    <path d="M38 104 C38 108 38 111 38 114" fill="none" stroke="#241810" stroke-width="22"/>
+    <path d="M38 104 C38 108 38 111 38 114" fill="none" stroke="#c08f5c" stroke-width="18"/>
+    <path d="M27 120 C27 112 32 108 39 109 C46 110 50 116 50 124 C50 131 45 136 38 136 C30 136 27 130 27 122 Z" fill="#7a2b46"/>
+    <path d="M26 128 C31 133 43 134 49 130 L49 142 L26 142 Z" fill="#241810" opacity="0.25"/>
+    <path d="M28 121 C33 118 40 119 44 122" fill="none" stroke="#241810" stroke-width="4"/>
+  </g>
+
+  <!-- leg_back : thigh and shin are separate tapers, an ink crease at the knee -->
+  <g>
+    <path d="M57 100 C52 110 48 120 47 128" fill="none" stroke="#241810" stroke-width="33"/>
+    <path d="M47 128 C45 135 44 142 44 150" fill="none" stroke="#241810" stroke-width="27"/>
+    <path d="M57 100 C52 110 48 120 47 128" fill="none" stroke="#7a2b46" stroke-width="25"/>
+    <path d="M47 128 C45 135 44 142 44 150" fill="none" stroke="#7a2b46" stroke-width="19"/>
+    <path d="M35 132 C37 139 38 145 38 151 L33 151 C32 144 32 138 33 131 Z" fill="#4e1a2d"/>
+    <path d="M47.4 132 C47 137 46.6 142 46.4 147" fill="none" stroke="#4e1a2d" stroke-width="19" stroke-linecap="butt"/>
+    <path d="M48.4 126 C48.1 128 47.9 129 47.8 130" fill="none" stroke="#241810" stroke-width="24" stroke-linecap="butt"/>
+    <path d="M31 145 H58 V159 L64 162 C67 163 67 166 63 166 H33 C29 166 28 162 29 159 Z" fill="#4e1a2d" stroke="#241810" stroke-width="8"/>
+    <g clip-path="url(#p2-bootBackClip)">
+      <path d="M26 144 H62 V151 H26 Z" fill="#96284f"/>
+      <path d="M24 160 H70 V170 H24 Z" fill="#241810"/>
+    </g>
+  </g>
+
+  <!-- leg_front : same build in the lit value, weight forward over the lead boot -->
+  <g>
+    <path d="M77 100 C81 110 84 120 85 128" fill="none" stroke="#241810" stroke-width="33"/>
+    <path d="M85 128 C86 135 87 142 87 150" fill="none" stroke="#241810" stroke-width="27"/>
+    <path d="M77 100 C81 110 84 120 85 128" fill="none" stroke="#9c4160" stroke-width="25"/>
+    <path d="M85 128 C86 135 87 142 87 150" fill="none" stroke="#9c4160" stroke-width="19"/>
+    <path d="M79 132 C78 139 78 145 78 151 L83 151 C83 145 83 138 84 131 Z" fill="#7a2b46"/>
+    <path d="M84.6 132 C85 137 85.4 142 85.6 147" fill="none" stroke="#7a2b46" stroke-width="19" stroke-linecap="butt"/>
+    <path d="M83.6 126 C83.9 128 84.1 129 84.2 130" fill="none" stroke="#241810" stroke-width="24" stroke-linecap="butt"/>
+    <path d="M72 145 H97 V159 L102 162 C105 163 105 166 101 166 H74 C70 166 69 162 70 159 Z" fill="#96284f" stroke="#241810" stroke-width="8"/>
+    <g clip-path="url(#p2-bootFrontClip)">
+      <path d="M67 144 H101 V151 H67 Z" fill="#d64a7a"/>
+      <path d="M67 144 H101 V147 H67 Z" fill="#f58fae"/>
+      <path d="M65 160 H108 V170 H65 Z" fill="#241810"/>
+    </g>
+  </g>
+
+  <!-- torso : one broad block, lit front, shadowed back, trim lapels across it -->
+  <g>
+    <path d="M40 82 C40 68 51 58 66 58 C81 58 94 68 94 82 C94 90 91 97 89 103 L87 110 L47 110 L45 103 C43 97 40 90 40 82 Z" fill="#9c4160" stroke="#241810" stroke-width="8"/>
+    <g clip-path="url(#p2-torsoClip)">
+      <path d="M30 50 L64 50 L56 116 L30 116 Z" fill="#7a2b46"/>
+      <path d="M30 50 L46 50 L40 116 L30 116 Z" fill="#4e1a2d"/>
+      <path d="M48 60 L67 90 L84 60 L94 66 L73 102 L61 102 L38 66 Z" fill="#eab676" stroke="#241810" stroke-width="5"/>
+      <path d="M84 60 L94 66 L73 102 L67 102 L67 90 Z" fill="#c08f5c"/>
+    </g>
+  </g>
+
+  <!-- belt : the accent band that cinches the waist and cuts torso from legs -->
+  <g clip-path="url(#p2-torsoClip)">
+    <path d="M36 94 H98 V112 H36 Z" fill="#d64a7a"/>
+    <path d="M36 94 H98 V98 H36 Z" fill="#f58fae"/>
+    <path d="M36 92 H98 V95 H36 Z" fill="#241810"/>
+    <path d="M60 95 H74 V111 H60 Z" fill="#96284f" stroke="#241810" stroke-width="5"/>
+  </g>
+
+  <!-- crest : the identity shape behind the head, hood shell vs tied hair -->
+  <g>
+    <path d="M70 15 C52 8 36 19 30 39 C24 59 32 73 46 77 C38 64 37 46 44 34 C50 24 60 17 70 15 Z M41 33 C35 21 42 9 54 10 C66 11 70 22 64 33 Z" fill="#d64a7a" stroke="#241810" stroke-width="8"/>
+    <path d="M52 20 C41 29 35 42 36 55 C37 66 41 73 46 77 C38 64 37 46 44 34 Z" fill="#96284f"/>
+  </g>
+
+  <!-- scarf : the one motion shape, thrown back off the shoulder -->
+  <g>
+    <path d="M63 68 C51 70 35 77 24 89 C19 95 27 102 33 95 C44 82 52 76 62 76 Z" fill="#d64a7a" stroke="#241810" stroke-width="8"/>
+    <path d="M63 68 C51 70 35 77 24 89 C35 80 50 75 62 73 Z" fill="#96284f"/>
+  </g>
+
+  <!-- head : lit cranium, a masked lower face, and a jaw that comes to a chin -->
+  <g>
+    <path d="M41 43 C41 25 55 16 68 16 C84 16 95 26 95 43 C95 52 93 59 88 65 C83 71 74 74 64 73 C51 72 42 62 41 51 Z" fill="#9c4160" stroke="#241810" stroke-width="8"/>
+    <g clip-path="url(#p2-headClip)">
+      <path d="M34 8 H102 V34 C82 27 50 27 34 33 Z" fill="#d64a7a"/>
+      <path d="M34 8 L58 8 C46 16 41 24 40 34 L34 33 Z" fill="#96284f"/>
+      <path d="M36 58 C54 66 80 66 100 58 L100 69 C96 77 80 83 66 82 C52 81 40 73 36 66 Z" fill="#9c4160" stroke="#241810" stroke-width="7"/>
+      <path d="M40 70 C48 79 60 84 72 83 C60 88 46 82 39 74 Z" fill="#7a2b46"/>
+      <path d="M76 64 C84 64 92 62 99 59 L100 68 C94 73 86 75 78 75 Z" fill="#7a2b46"/>
+      <path d="M78 66 C86 65 92 63 98 60 L98 64 C92 67 86 69 79 69 Z" fill="#4e1a2d"/>
+    </g>
+  </g>
+
+  <!-- face : dark slit, two slanted eyes with a highlight, heavy ink brows -->
+  <g>
+    <g clip-path="url(#p2-headClip)">
+      <path d="M34 36 C50 30 82 30 99 37 L99 58 C82 64 50 64 34 59 Z" fill="#140a0e" stroke="#241810" stroke-width="5"/>
+    </g>
+    <path d="M49 43 L68 47 L68 54 C62 57 52 56 49 51 Z" fill="#f6f0e7"/>
+    <path d="M71 44 L90 48 L90 55 C84 58 74 57 71 52 Z" fill="#f6f0e7"/>
+    <path d="M60 46 C64 46 67 49 67 52 C67 55 64 56 61 55 C57 54 56 50 57 47 Z" fill="#140a0e"/>
+    <path d="M82 47 C86 47 89 50 89 53 C89 56 86 57 83 56 C79 55 78 51 79 48 Z" fill="#140a0e"/>
+    <path d="M59 48 C61 47 63 48 63 50 C63 52 61 52 60 51 C58 51 58 49 59 48 Z" fill="#f6f0e7"/>
+    <path d="M81 49 C83 48 85 49 85 51 C85 53 83 53 82 52 C80 52 80 50 81 49 Z" fill="#f6f0e7"/>
+    <path d="M45 35 L69 40 L69 46 L45 42 Z" fill="#241810"/>
+    <path d="M71 36 L93 41 L93 47 L71 44 Z" fill="#241810"/>
+  </g>
+
+  <!-- headband : the accent band over the brow, one flat shape, no tail -->
+  <g clip-path="url(#p2-headClip)">
+    <path d="M34 29 C50 23 82 23 99 30 L99 37 C82 31 50 31 34 36 Z" fill="#d64a7a" stroke="#241810" stroke-width="5"/>
+    <path d="M36 30 C52 25 82 25 98 31 L98 33 C82 27 52 27 36 33 Z" fill="#f58fae"/>
+  </g>
+
+  <!-- arm_front : out and forward from the shoulder, bent at the elbow -->
+  <g>
+    <path d="M86 79 C96 84 100 92 100 101 C100 109 99 115 98 120" fill="none" stroke="#241810" stroke-width="26"/>
+    <path d="M86 79 C96 84 100 92 100 101 C100 109 99 115 98 120" fill="none" stroke="#7a2b46" stroke-width="18"/>
+    <path d="M95 85 C99 90 101 95 101 101" fill="none" stroke="#f58fae" stroke-width="4"/>
+    <path d="M100 105 C100 109 99 112 99 115" fill="none" stroke="#241810" stroke-width="22"/>
+    <path d="M100 105 C100 109 99 112 99 115" fill="none" stroke="#eab676" stroke-width="18"/>
+    <path d="M99 112 C99 114 99 114 99 115" fill="none" stroke="#c08f5c" stroke-width="18"/>
+  </g>
+
+  <!-- fist_front : the gripping hand.  Front hand centre is (97,123).
+       The dark channel through it sits on the weapon's rest angle, so a weapon
+       anchored at that point reads as gripped rather than floating. -->
+  <g>
+    <path d="M83 122 C83 112 89 107 97 108 C106 109 111 116 111 125 C111 134 105 139 95 139 C86 139 83 132 83 124 Z" fill="#9c4160" stroke="#241810" stroke-width="8"/>
+    <g clip-path="url(#p2-fistClip)">
+      <g transform="rotate(22 97 123)">
+        <rect x="76" y="107" width="20" height="10" rx="5" fill="#9c4160" stroke="#241810" stroke-width="4"/>
+        <rect x="76" y="117" width="20" height="10" rx="5" fill="#9c4160" stroke="#241810" stroke-width="4"/>
+        <rect x="76" y="127" width="20" height="10" rx="5" fill="#7a2b46" stroke="#241810" stroke-width="4"/>
+        <rect x="98" y="107" width="20" height="10" rx="5" fill="#9c4160" stroke="#241810" stroke-width="4"/>
+        <rect x="98" y="117" width="20" height="10" rx="5" fill="#9c4160" stroke="#241810" stroke-width="4"/>
+        <rect x="98" y="127" width="20" height="10" rx="5" fill="#7a2b46" stroke="#241810" stroke-width="4"/>
+        <path d="M94 94 H100 V152 H94 Z" fill="#140a0e"/>
+        <path d="M82 130 C88 127 106 127 112 130 C115 132 115 139 112 141 C106 144 88 144 82 141 C79 139 79 132 82 130 Z" fill="#9c4160" stroke="#241810" stroke-width="5"/>
+      </g>
+    </g>
+  </g>
+
+</svg>
