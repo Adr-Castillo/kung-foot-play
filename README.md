@@ -1,5 +1,5 @@
 # Kung Foot
 
-A two-player browser football brawler. Press O to play a friend online.
+A browser football brawler. Play the computer, share a keyboard, or play a friend online.
 
 Play: https://adr-castillo.github.io/kung-foot-play/

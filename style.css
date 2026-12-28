@@ -2,14 +2,19 @@ body {
     margin: 0;
     padding: 0;
     color: rgba(255, 255, 255, 0.87);
-    background-color: #0d1b2a;
+    background-color: #120c0a;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 #app {
     width: 100vw;
     height: 100vh;
+    /* On a phone, 100vh includes the part hidden behind the address bar. */
+    height: 100dvh;
     overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
     display: flex;
     justify-content: center;
     align-items: center;
